@@ -56,14 +56,15 @@ class GerenciadorTarefas:
         else:
             print('\nTODAS AS TAREFAS:')
             for ind, tarefa in enumerate(self.__tarefas, 1):
-                print(f'{ind} - {tarefa.titulo} - {"Concluída" if tarefa.concluida else "Pendente"}')
+                estado = "Concluída" if tarefa.concluida else "Pendente"
+                print(f'{ind} - {tarefa.titulo}: {estado}')
         
  
 if __name__ == '__main__':       
     # Teste
     t1 = Tarefa('Estudar', 'Ler e resolver as tarefas')
     t2 = Tarefa('Arrumar o Quarto', 'Varrer, limpar e organizar tudo')
-    print(t1)
+    
     t1.marcar_como_concluida()
     print(f'\nApos conclusao:\n{t1}\n')
     
